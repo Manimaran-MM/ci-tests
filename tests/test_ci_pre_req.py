@@ -90,13 +90,13 @@ def test_install_dependencies_for_checkpatch_fsal(all_nodes):
     assert code == 0, f"Failed to install dependencies for checkpatch and Clang"
 
     logger.info("Installing dependencies on remote node for FSAL: %s", server_node)
-    _, code = run_cmd(session, "dnf -y install centos-release-ceph-tentacle epel-release yum-utils")
+    _, code = run_cmd(session, "dnf -y install centos-release-ceph-umbrella epel-release yum-utils")
     assert code == 0, f"Failed to install dependencies for FSAL"
 
     duffy_session = DuffySession()
     version = duffy_session.centos_version
 
-    basic_packages = "yum-utils centos-release-ceph-tentacle epel-release"
+    basic_packages = "yum-utils centos-release-ceph-umbrella epel-release"
 
     build_requires_common = "git bison cmake dbus-devel flex gcc-c++ krb5-devel libacl-devel libblkid-devel libcap-devel redhat-rpm-config rpm-build xfsprogs-devel openssl-devel rdma-core-devel"
     build_requires_gpfs_vfs = ""
@@ -137,7 +137,7 @@ def setup_node_pynfs_cthon(server_node):
     session = RemoteSession(node_ip=server_node, user="root")
     
     logger.info("Installing dependencies on remote node for PyNFS & Cthon: %s", server_node)
-    _, code = run_cmd(session, "dnf -y install centos-release-ceph-tentacle epel-release dnf-plugins-core")
+    _, code = run_cmd(session, "dnf -y install centos-release-ceph-umbrella epel-release dnf-plugins-core")
     assert code == 0, f"Failed to install dependencies for PyNFS & Cthon"
 
     duffy_session = DuffySession()
@@ -164,7 +164,7 @@ def setup_node_vfs(server_node):
     session = RemoteSession(node_ip=server_node, user="root")
     
     logger.info("Installing dependencies on remote node for VFS %s", server_node)
-    run_cmd(session, "dnf -y install yum-utils centos-release-ceph-tentacle epel-release rpcbind")
+    run_cmd(session, "dnf -y install yum-utils centos-release-ceph-umbrella epel-release rpcbind")
 
 
     logger.info("Starting rpcbind service on remote node for VFS %s", server_node)
